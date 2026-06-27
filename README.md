@@ -1,59 +1,46 @@
-# Student Task Manager
+# Medicine Reminder
 
-This is my Android mobile development course project.
+A simple Android app for keeping track of daily medicines.
 
-I made a simple app called **Student Task Manager**. The app is for students who want to keep track of their study tasks.
+## Features
 
-## What the app can do
+- Add medicine name
+- Add medicine time
+- Mark medicine as taken today
+- View medicines in a list
+- Open medicine details
+- Uses custom medicine card layout
 
-- Add a new study task
-- Add a subject or course name
-- Mark a task as important
-- Show tasks in a list
-- Open a task and see details
-- Use icons/images for tasks
-
-## What I used
+## Built With
 
 - Android Studio
 - Java
-- XML layouts
-- Git and GitHub
+- XML
+- GitHub
 
-## Course topics used in this project
+## Course Concepts Used
 
-I made this project after following the Android tutorial videos.
+- Activities
+- Intents
+- EditText
+- Button
+- CheckBox
+- ListView
+- Custom layout
+- ImageView / icons
 
-### Part 1
-I learned how to create an Android Studio project, make a simple app, use buttons and text fields, and run the app.
+## Screens
 
-### Part 2
-I learned about Activities and Intents. I used them to make multiple screens and move between screens.
+1. Home screen
+2. Add Medicine screen
+3. Medicine Details screen
 
-### Part 3
-I learned about ListView, custom layouts, and ImageView. I used these to show tasks in a list with icons.
+## How to Run
 
-## App screens
+1. Open the project in Android Studio.
+2. Wait for Gradle sync.
+3. Run the app on an emulator or Android phone.
 
-The app has three main screens:
+## Purpose
 
-1. **Home screen**  
-   Shows the task list.
-
-2. **Add Task screen**  
-   Lets the user add a task name, subject, and importance.
-
-3. **Details screen**  
-   Shows more information about the selected task.
-
-## How to run the app
-
-1. Open Android Studio.
-2. Clone or download this GitHub repository.
-3. Open the project in Android Studio.
-4. Wait for Gradle sync to finish.
-5. Run the app using an emulator or Android phone.
-
-## Project purpose
-
-The purpose of this project was to practice the basic parts of Android development and show what I learned from the course videos.
+This project was made to practice basic Android development concepts from the mobile development module.

@@ -1,141 +1,123 @@
-
 Lappeenrannan teknillinen yliopisto
 School of Business and Management
 
+Software Development Skills
 
-Sofware Development Skills
-
-Student name: Jamshed Rashid
-Student number: 002382632
+Student name: Ashadujjaman Limon
+Student number: 002893121
 
 # LEARNING DIARY, ANDROID MOBILE DEVELOPMENT MODULE
 
----
+# 25.6.2026
 
-# LEARNING DIARY
+I started the project by thinking about what kind of Android app I should make. I did not want to make something too complicated, because the course only focused on the basic parts of Android development. At the same time, I wanted the app idea to feel useful and interesting so that I would stay motivated while working on it.
 
-## 18.5.2026
+At first, I considered several simple ideas, such as a book tracker, shopping list, movie list, habit tracker, and study planner. However, some of these ideas felt either too similar to common examples or too close to normal task-management apps. I wanted the project to have a different theme while still using the same Android concepts taught in the course.
 
-I began the module of mobile development on Android by going through the course overview and project specifications. It was clear that the objective of this module was to learn the basics of Android Studio and to develop an Android application.
+After comparing the ideas, I chose to make a **Medicine Reminder** app. I liked this idea because it is simple, practical, and easy to explain. Many people need to remember when to take medicine, so even a basic version of this app can feel useful. I also thought the medicine theme would allow me to design a cleaner and more modern-looking interface using colors, icons, and list items.
 
-It became clear that I would have to finish the tutorial tasks, keep a learning journal, develop a personal project, make a README file, and provide a link to the video with the functioning app. Another thing I discovered was that I had to keep everything in a public GitHub repository.
+The goal of the app was not to make a real alarm or notification system. Instead, I planned it as a simple medicine list app where the user can add medicines, write the time, mark whether the medicine has been taken, and open a details screen. This matched the course level because it could be made using Activities, Intents, EditText, Button, CheckBox, ListView, custom layouts, and ImageView.
 
-Android Studio was installed and an Android app was created in it. Java was chosen because I was new to Android programming, and I thought that this would be more comfortable for me. Also I have created a GitHub repository and committed my project with the help of Git.
-
-At first, there were difficulties in committing my project to GitHub since it does not support regular password authentication via a terminal. To solve the problem, I used personal access tokens.
-
-By then, i had figured out the process of taking the class: watch the video tutorials, apply what I learned in my application, save everything on GitHub, and reflect on my experience in my learning journal.
+After deciding the idea, I started planning the screens of the app. I planned a home screen for showing medicines, an add screen for entering medicine information, and a details screen for viewing selected medicine information. This gave me a clear direction before starting the coding part.
 
 
-## 18.5.2026
+# 25.6.2026
 
-The name of the video I watched is “Introduction Part 1.” The video contains information about how to create an Android Studio project, and in addition to that, how to use Android Studio to develop an application.
+After going through the first tutorial part, I started working on the first version of the Medicine Reminder app.
 
-After learning this i applied it to my own project, Student Task Manager. I edited `activity_main.xml` to design the screen and `MainActivity.java` to write the app logic.
+In this part, I focused on simple user interface components. I worked with:
 
-I added beginner Android components such as:
+* TextView
+* Button
+* EditText
+* CheckBox
 
-- EditText
-- Button
-- TextView
+I designed the first screen of the app using XML. The home screen showed the name of the app and a button for adding a new medicine. I also created a simple input screen where the user could write the medicine name and the time when the medicine should be taken.
 
-The first version of my app allowed the user to type a study task, press a button, and show the task on the screen.
+From this step, I understood more clearly how XML and Java work together in Android development. XML is used to design the screen, while Java is used to control what happens when the user clicks a button or enters information.
 
-From this part, I learned that XML files are used for the app layout and Java files are used for the app behavior. I also learned how to connect XML components to Java using `findViewById`.
+I used `findViewById` to connect the XML components with Java code. This was one of the most important things I learned because without connecting the UI components to Java, the app cannot react to user actions.
 
-I committed this first working version to GitHub with the message:
+At this stage, the app was still very basic, but it already had the foundation of a real Android application.
 
-`Add Part 1 basic task input app`
 
----
+# 26.6.2026
 
-## 19.5.2026
+On the second day, I focused on the second tutorial topic, which was about Android core elements such as Activities and Intents.
 
-I moved on to the second tutorial video which was titled Core Elements Part 2. In this tutorial, Android core elements like Activities and Intents were explained.
+I learned that an Activity represents one screen in an Android app. I also learned that Intents are used to move from one screen to another and to pass data between screens.
 
-Having understood the concept, I used it in my own application by making a second screen where you could add your tasks. I came to know that an Activity is a single screen in an Android application. An Intent is used to switch between Activities and share data.
+I applied this knowledge by creating a separate **Add Medicine** screen. The user can open this screen from the main screen, enter medicine information, and then return the data back to the home screen.
 
-I added an Add Task screen where the user can enter:
+The Add Medicine screen included:
 
-- Task name
-- Subject or course name
-- Important task option using CheckBox
+* Medicine name input
+* Medicine time input
+* A CheckBox for “taken today”
+* A save button
 
-Opening the Add Task screen from the main screen happens by using the Intent. The data regarding the added task is then returned back to the main screen after it has been saved.
+I also added validation so the user cannot save a medicine without entering a medicine name. If the medicine time is left empty, the app automatically uses a default time value. This made the app more stable and user-friendly.
 
-While trying to create the second Activity, I faced a minor challenge since I had initially named it differently. However, I was able to solve it and proceed with my work.
+One challenge I faced was keeping the activity names and XML layout names consistent. When I renamed some files, I had to update the Java files and AndroidManifest file correctly. This helped me understand how Android project files are connected to each other.
 
-This step showed me how Android apps can have multiple views instead of only one screen.
+By the end of this part, the app had more than one screen and could move between Activities using Intents.
 
-I committed this progress with the message:
 
-`Add basic app setup with task input and activity navigation`
+# 26.6.2026
 
----
+Later on the same day, I worked on the third tutorial topic, which was about Lists, Layouts, and Images.
 
-## 19.5.2026
+I used `ListView` to display multiple medicines on the home screen. Before using ListView, the app could only work with one item at a time, but ListView made it possible to show several medicines in a proper list.
 
-I went through the third video tutorial named Lists, Layouts, and Images Part 3. In this video, I learned about ListView, custom layouts, and ImageView.
+I also created a custom row layout called `medicine_row.xml`. Each medicine item in the list shows:
 
-With this knowledge i made some improvements to my Student Task Manager application. Earlier, my application could display only one task result at a time. With the help of ListView, I was able to display multiple tasks.
+* Medicine icon
+* Medicine name
+* Time
+* Taken or pending status
 
-I also created a custom row layout called `task_row.xml`. Each row in the list shows:
+This made the app look more complete and easier to understand. Instead of showing only plain text, the custom row layout gave each medicine its own card-like design.
 
-- Task icon
-- Task title
-- Subject
-- Status
+I also added a Details screen. When the user clicks on a medicine from the list, the app opens another Activity and shows more information about that medicine. This allowed me to practice Intents again because the medicine name, time, and status were passed from the main screen to the details screen.
 
-ImageView was utilized to add icons to tasks. Important tasks have a different icon, allowing the user to interpret them better.
+This part was important because the course project required a component that displays information. In my app, the ListView performs that role.
 
-Another element that I included in my application was the Details screen. It was triggered when the user clicks on a task in ListView, opening a new screen with detailed information about the task. This also gave me an opportunity to work with Activities and Intents once again.
 
-The reason why this element was crucial is that according to the course project requirements, one must have a component displaying information, such as ListView.
+# 27.6.2026
 
-I committed this progress with the message:
+On the final day, I improved the design and completed the app.
 
-`Add task list with custom layout and image view`
+I wanted the Medicine Reminder app to look different from a basic classroom example, so I redesigned the home screen with a modern health-style interface. I used a light background, green color theme, rounded card-style layouts, and a cleaner medicine list. I also added a greeting text such as “Good Morning”, “Good Afternoon”, or “Good Evening” based on the current time.
 
----
+I added sample medicines so the app does not look empty when it first opens. This also makes the app easier to demonstrate in the final video.
 
-## 20.5.2026
+At this point, the app included the main course requirements:
 
-I improved the app and made it more complete as my final project.
+* Functionality with components
+* Multiple views
+* Intents
+* ListView
+* Custom layout
+* ImageView / icon usage
+* Input validation
+* A simple useful app idea
 
-I added validation so the user cannot save an empty task name. I also added a default subject called “General” if the user does not enter a subject. This made the app more stable and user-friendly.
-
-I added sample tasks so the ListView is not empty when the app starts. This also makes the app look better when showing it in the final video.
-
-At this stage, my app included the main requirements from the course:
-
-- Functionality with components
-- Multiple views
-- A component to display information
-- Custom layout
-- ImageView
-- Personal student task manager logic
-
-I committed this update with the message:
-
-`Improve app with validation and sample tasks`
+The final project became a simple **Medicine Reminder** app. It is not a real alarm or notification app, but it helps users keep a list of medicines and remember whether they have taken them for the day.
 
 ---
 
-## 20.5.2026
+# 27.6.2026
 
-I have written the README for my GitHub repository. The README file is very easy to understand and use. The README explains what my app does, what technologies I used, what topics from the course I used, and how to run my app.
+After finishing the app, I worked on GitHub and the final project files.
 
-I have also written this learning diary based on the course template. My learning diary is written in a dated manner, so you can see my progress from the initial setup to the final project.
+During development, I was so focused on building and improving the app that I kept making commits in the terminal but forgot to push them to GitHub one by one. Later, I realized that although the commits were saved locally, they had not been uploaded to the online repository yet.
 
-The name of my final project is Student Task Manager. The project was created by gradually implementing the concepts from the tutorial parts:
+To fix this, I checked the Git status, confirmed the remote repository, and pushed the commits to GitHub. I also had to use a GitHub personal access token because GitHub does not allow normal password authentication from the terminal anymore.
 
-In the first part, I learned how to setup Android Studio and create simple UI components. These concepts were implemented in order to create the first version of my app.
+This part taught me that Git commits and GitHub pushes are not the same thing. A commit saves the progress locally, while a push uploads it to GitHub.
 
-In the second part, I learned about Activities and Intents. These concepts were used in order to add several screens to the app.
+Finally, I checked the repository and confirmed that the project files were uploaded successfully. I also updated the README and learning diary so the project could be understood properly.
 
-In the third part, I learned about ListView, custom layout, and ImageView. These concepts were used in order to implement task list, custom task row, icons, and details screen.
-.
+Overall, this module helped me understand the basic process of Android app development. I learned how to create screens, design layouts, use Java for app logic, connect components, pass data between Activities, display information using ListView, and manage project progress with GitHub.
 
-In general, this course made me familiar with the fundamental aspects of developing applications using Android. The initial problem that I had was understanding Android Studio because there are a lot of folders and files. However, after completing my project, I gained insight into the distinction between XML layout files, Java activity files, and project configuration files.
-
-Moreover, I realized how GitHub reflects the progress of development using commits. Initially, my application consisted only of a task input feature; however, it evolved to a Student Task Manager.
+The Medicine Reminder app was simple, but it helped me apply the main Android concepts from the course in a practical way.
