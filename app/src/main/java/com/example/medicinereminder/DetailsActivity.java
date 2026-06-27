@@ -1,35 +1,43 @@
-package com.example.studenttaskmanager;
+package com.example.medicinereminder;
 
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 public class DetailsActivity extends AppCompatActivity {
 
-    TextView detailTaskName, detailSubject, detailStatus;
-    Button backButton;
+    TextView medicineNameText;
+    TextView medicineTimeText;
+    TextView medicineStatusText;
+
+    Button returnButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_details);
 
-        detailTaskName = findViewById(R.id.detailTaskName);
-        detailSubject = findViewById(R.id.detailSubject);
-        detailStatus = findViewById(R.id.detailStatus);
-        backButton = findViewById(R.id.backButton);
+        medicineNameText = findViewById(R.id.detailTaskName);
+        medicineTimeText = findViewById(R.id.detailSubject);
+        medicineStatusText = findViewById(R.id.detailStatus);
 
-        String taskName = getIntent().getStringExtra("taskName");
-        String subject = getIntent().getStringExtra("subject");
-        boolean important = getIntent().getBooleanExtra("important", false);
+        returnButton = findViewById(R.id.backButton);
 
-        String status = important ? "Important task" : "Normal task";
+        String medicineName = getIntent().getStringExtra("medicineName");
+        String medicineTime = getIntent().getStringExtra("medicineTime");
+        boolean medicineTaken = getIntent().getBooleanExtra("medicineTaken", false);
 
-        detailTaskName.setText(taskName);
-        detailSubject.setText("Subject: " + subject);
-        detailStatus.setText("Status: " + status);
+        medicineNameText.setText(medicineName);
+        medicineTimeText.setText("Take Medicine: " + medicineTime);
 
-        backButton.setOnClickListener(view -> finish());
+        if (medicineTaken) {
+            medicineStatusText.setText("Today's Status: Already Taken");
+        } else {
+            medicineStatusText.setText("Today's Status: Pending");
+        }
+
+        returnButton.setOnClickListener(v -> finish());
     }
 }
