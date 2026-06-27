@@ -4,44 +4,47 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="24dp"
-    android:background="#FFFFFF">
+    android:background="#EAF7F6">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Add New Study Task"
-        android:textSize="24sp"
+        android:text="Add Medicine"
+        android:textSize="26sp"
         android:textStyle="bold"
+        android:textColor="#00695C"
         android:gravity="center"
-        android:layout_marginBottom="20dp" />
+        android:layout_marginBottom="22dp"/>
 
     <EditText
         android:id="@+id/taskNameInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Task name"
-        android:inputType="text" />
+        android:hint="Medicine name"
+        android:inputType="text"/>
 
     <EditText
         android:id="@+id/subjectInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Subject / course name"
-        android:inputType="text"
-        android:layout_marginTop="12dp" />
+        android:layout_marginTop="14dp"
+        android:hint="Time (Morning / Afternoon / Night)"
+        android:inputType="text"/>
 
     <CheckBox
         android:id="@+id/importantCheckBox"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Mark as important"
-        android:layout_marginTop="12dp" />
+        android:layout_marginTop="16dp"
+        android:text="Medicine already taken today?" />
 
     <Button
         android:id="@+id/saveTaskButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Save Task"
-        android:layout_marginTop="20dp" />
+        android:layout_marginTop="24dp"
+        android:text="Save Medicine"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#00897B"/>
 
 </LinearLayout>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal"
+    android:background="#EAF7F6">
+
+    <ImageView
+        android:id="@+id/detailIcon"
+        android:layout_width="90dp"
+        android:layout_height="90dp"
+        android:layout_marginBottom="18dp"
+        android:src="@android:drawable/ic_menu_info_details" />
+
+    <TextView
+        android:id="@+id/detailTaskName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Medicine Name"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#00695C"
+        android:gravity="center"
+        android:layout_marginBottom="18dp"/>
+
+    <TextView
+        android:id="@+id/detailSubject"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Take Medicine"
+        android:textSize="18sp"
+        android:textColor="#37474F"
+        android:layout_marginBottom="10dp"/>
+
+    <TextView
+        android:id="@+id/detailStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Today's Status"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#00796B"
+        android:layout_marginBottom="28dp"/>
+
+    <Button
+        android:id="@+id/backButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Back"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#00897B"/>
+
+</LinearLayout>
