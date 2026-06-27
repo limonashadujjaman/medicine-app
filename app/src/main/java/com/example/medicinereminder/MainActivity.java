@@ -1,4 +1,4 @@
-package com.example.studenttaskmanager;
+package com.example.medicinereminder;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -7,16 +7,19 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.Button;
-import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
-
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 
 public class MainActivity extends AppCompatActivity {
 
+    TextView titleText;
     Button addMedicineButton;
     ListView medicineListView;
 
@@ -30,9 +33,15 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        titleText = findViewById(R.id.titleText);
         addMedicineButton = findViewById(R.id.openAddTaskButton);
         medicineListView = findViewById(R.id.taskListView);
 
+        setGreetingText();
+        TextView dateText = findViewById(R.id.dateText);
+
+        SimpleDateFormat sdf = new SimpleDateFormat("dd MMM, yyyy", Locale.getDefault());
+        dateText.setText(sdf.format(new Date()));
         medicineItems = new ArrayList<>();
 
         medicineItems.add(new Medicine("Napa Extra", "Morning after breakfast", false));
@@ -43,19 +52,40 @@ public class MainActivity extends AppCompatActivity {
         medicineListView.setAdapter(medicineListAdapter);
 
         addMedicineButton.setOnClickListener(view -> {
-            Intent intent = new Intent(MainActivity.this, AddTaskActivity.class);
-            startActivityForResult(intent, ADD_MEDICINE_REQUEST);
+            addMedicineButton.animate().scaleX(0.96f).scaleY(0.96f).setDuration(80)
+                    .withEndAction(() -> {
+                        addMedicineButton.animate().scaleX(1f).scaleY(1f).setDuration(80).start();
+                        Intent intent = new Intent(MainActivity.this, AddMedicineActivity.class);
+                        startActivityForResult(intent, ADD_MEDICINE_REQUEST);
+                    }).start();
         });
 
         medicineListView.setOnItemClickListener((parent, view, position, id) -> {
-            Medicine selectedMedicine = medicineItems.get(position);
+            view.animate().scaleX(0.98f).scaleY(0.98f).setDuration(70)
+                    .withEndAction(() -> {
+                        view.animate().scaleX(1f).scaleY(1f).setDuration(70).start();
 
-            Intent intent = new Intent(MainActivity.this, DetailsActivity.class);
-            intent.putExtra("medicineName", selectedMedicine.name);
-            intent.putExtra("medicineTime", selectedMedicine.time);
-            intent.putExtra("medicineTaken", selectedMedicine.takenToday);
-            startActivity(intent);
+                        Medicine selectedMedicine = medicineItems.get(position);
+
+                        Intent intent = new Intent(MainActivity.this, DetailsActivity.class);
+                        intent.putExtra("medicineName", selectedMedicine.name);
+                        intent.putExtra("medicineTime", selectedMedicine.time);
+                        intent.putExtra("medicineTaken", selectedMedicine.takenToday);
+                        startActivity(intent);
+                    }).start();
         });
+    }
+
+    private void setGreetingText() {
+        int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+
+        if (hour < 12) {
+            titleText.setText("Good Morning 👋");
+        } else if (hour < 18) {
+            titleText.setText("Good Afternoon ☀️");
+        } else {
+            titleText.setText("Good Evening 🌙");
+        }
     }
 
     @Override
@@ -67,9 +97,7 @@ public class MainActivity extends AppCompatActivity {
             String time = data.getStringExtra("medicineTime");
             boolean taken = data.getBooleanExtra("medicineTaken", false);
 
-            Medicine newMedicine = new Medicine(name, time, taken);
-            medicineItems.add(newMedicine);
-
+            medicineItems.add(new Medicine(name, time, taken));
             medicineListAdapter.notifyDataSetChanged();
         }
     }
@@ -109,10 +137,10 @@ public class MainActivity extends AppCompatActivity {
 
             if (rowView == null) {
                 rowView = LayoutInflater.from(MainActivity.this)
-                        .inflate(R.layout.task_row, parent, false);
+                        .inflate(R.layout.medicine_row, parent, false);
             }
 
-            ImageView medicineIcon = rowView.findViewById(R.id.taskIcon);
+            TextView medicineIcon = rowView.findViewById(R.id.taskIcon);
             TextView medicineNameText = rowView.findViewById(R.id.taskTitleText);
             TextView medicineTimeText = rowView.findViewById(R.id.taskSubjectText);
             TextView medicineStatusText = rowView.findViewById(R.id.taskStatusText);
@@ -120,14 +148,16 @@ public class MainActivity extends AppCompatActivity {
             Medicine medicine = medicineItems.get(position);
 
             medicineNameText.setText(medicine.name);
-            medicineTimeText.setText("Time: " + medicine.time);
+            medicineTimeText.setText("⏰ " + medicine.time);
 
             if (medicine.takenToday) {
-                medicineStatusText.setText("Today: Taken");
-                medicineIcon.setImageResource(android.R.drawable.checkbox_on_background);
+                medicineIcon.setText("✅");
+                medicineStatusText.setText("Taken Today");
+                medicineStatusText.setTextColor(0xFF20BFA9);
             } else {
-                medicineStatusText.setText("Today: Not taken yet");
-                medicineIcon.setImageResource(android.R.drawable.ic_menu_recent_history);
+                medicineIcon.setText("💊");
+                medicineStatusText.setText("Pending");
+                medicineStatusText.setTextColor(0xFFFF8A00);
             }
 
             return rowView;
