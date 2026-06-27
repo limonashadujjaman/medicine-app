@@ -5,45 +5,56 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+
 import androidx.appcompat.app.AppCompatActivity;
 
-public class AddTaskActivity extends AppCompatActivity {
+public class AddMedicineActivity extends AppCompatActivity {
 
-    EditText taskNameInput, subjectInput;
-    CheckBox importantCheckBox;
-    Button saveTaskButton;
+    EditText medicineNameInput;
+    EditText medicineTimeInput;
+
+    CheckBox takenTodayCheckBox;
+
+    Button saveMedicineButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_add_task);
+        setContentView(R.layout.activity_add_medicine);
 
-        taskNameInput = findViewById(R.id.taskNameInput);
-        subjectInput = findViewById(R.id.subjectInput);
-        importantCheckBox = findViewById(R.id.importantCheckBox);
-        saveTaskButton = findViewById(R.id.saveTaskButton);
+        medicineNameInput = findViewById(R.id.taskNameInput);
+        medicineTimeInput = findViewById(R.id.subjectInput);
 
-        saveTaskButton.setOnClickListener(view -> {
-            String taskName = taskNameInput.getText().toString().trim();
-            String subject = subjectInput.getText().toString().trim();
-            boolean important = importantCheckBox.isChecked();
+        takenTodayCheckBox = findViewById(R.id.importantCheckBox);
 
-            if (taskName.isEmpty()) {
-                taskNameInput.setError("Task name is required");
+        saveMedicineButton = findViewById(R.id.saveTaskButton);
+
+        saveMedicineButton.setOnClickListener(view -> {
+
+            String medicineName = medicineNameInput.getText().toString().trim();
+            String medicineTime = medicineTimeInput.getText().toString().trim();
+            boolean takenToday = takenTodayCheckBox.isChecked();
+
+            if (medicineName.isEmpty()) {
+                medicineNameInput.setError("Please enter medicine name");
                 return;
             }
 
-            if (subject.isEmpty()) {
-                subject = "General";
+            if (medicineTime.isEmpty()) {
+                medicineTime = "Morning";
             }
 
-            Intent resultIntent = new Intent();
-            resultIntent.putExtra("taskName", taskName);
-            resultIntent.putExtra("subject", subject);
-            resultIntent.putExtra("important", important);
+            Intent intent = new Intent();
 
-            setResult(RESULT_OK, resultIntent);
+            intent.putExtra("medicineName", medicineName);
+            intent.putExtra("medicineTime", medicineTime);
+            intent.putExtra("medicineTaken", takenToday);
+
+            setResult(RESULT_OK, intent);
+
             finish();
+
         });
+
     }
 }
